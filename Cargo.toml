@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["apps/http-api", "migration"]
+members = ["apps/http-api", "migration", "shared"]
 
 [workspace.dependencies]
 # --- Async & Runtime ---
@@ -16,9 +16,14 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # --- Utilities ---
+anyhow = { version = "1.0.96", features = ["backtrace"] }
 dotenvy = "0.15"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }
+thiserror = "2.0.10"
+uuid = { version = "1.13", features = ["v7", "serde"] }
+rust_decimal = "1.30"
+derive_more = { version = "2.0.1", features = ["full"] }
 
 #Database
 sea-orm = { version = "2.0.0-rc.7", features = [
