@@ -12,8 +12,8 @@ impl MigrationTrait for Migration {
                     .table(Unit::Table)
                     .if_not_exists()
                     .col(ColumnDef::new(Unit::Id).uuid().not_null().primary_key())
-                    .col(ColumnDef::new(Unit::Name).string().not_null().unique_key())
-                    .col(ColumnDef::new(Unit::Symbol).string().null().unique_key())
+                    .col(ColumnDef::new(Unit::Name).text().not_null().unique_key())
+                    .col(ColumnDef::new(Unit::Symbol).text().null().unique_key())
                     .col(ColumnDef::new(Unit::FactorToBase).decimal().not_null())
                     .col(
                         ColumnDef::new(Unit::Rounding)
@@ -49,7 +49,6 @@ impl MigrationTrait for Migration {
 
 #[derive(Iden)]
 enum Unit {
-    #[iden = "units"]
     Table,
     Id,
     Name,
