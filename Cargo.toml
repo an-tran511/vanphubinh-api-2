@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["apps/http-api"]
+members = ["apps/http-api", "migration"]
 
 [workspace.dependencies]
 # --- Async & Runtime ---
